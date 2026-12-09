@@ -80,6 +80,8 @@ public class LauncherPreferences {
     public static boolean PREF_UBWC_WORKAROUND = false;
     public static boolean PREF_DISABLE_BLOCKLIST = false;
     public static String PREF_VULKAN_DRIVER = null;
+    public static boolean PREF_DISCORD_RPC_ENABLED = false;
+    public static long PREF_DISCORD_RPC_APP_ID = 0;
 
     public static void loadPreferences(Context ctx) {
         //Required for CTRLDEF_FILE and MultiRT
@@ -130,6 +132,8 @@ public class LauncherPreferences {
         PREF_UBWC_WORKAROUND = DEFAULT_PREF.getBoolean("ubwcWorkaround", false);
         PREF_DISABLE_BLOCKLIST = DEFAULT_PREF.getBoolean("disableServerBlocklist", true);
         PREF_VULKAN_DRIVER = DEFAULT_PREF.getString("customVulkanDriver", null);
+        PREF_DISCORD_RPC_ENABLED = DEFAULT_PREF.getBoolean("discord_rpc_enabled", false);
+        PREF_DISCORD_RPC_APP_ID = DEFAULT_PREF.getLong("discord_rpc_app_id", 0);
 
         String argLwjglLibname = "-Dorg.lwjgl.opengl.libname=";
         for (String arg : JREUtils.parseJavaArguments(PREF_CUSTOM_JAVA_ARGS)) {

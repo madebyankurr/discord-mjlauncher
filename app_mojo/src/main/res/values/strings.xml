@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- App name part -->
-    <string name="app_short_name">MJLauncher</string>
+    <string name="app_short_name">MojoLauncher RPC</string>
 
     <!-- Action bar part -->
 
@@ -566,4 +566,9 @@
     <string name="pref_clean_partfiles_subtitle">Clear partially downloaded game files. %.2f MB of space in use</string>
     <string name="clean_partfiles_wait">Clearing download cache…</string>
     <string name="warn_auth_type_missing">%s is not available, using local account</string>
+
+    <string name="preference_discord_rpc_title">Discord Rich Presence</string>
+    <string name="preference_discord_rpc_description">Show your current activity in Discord (In Launcher, Playing Minecraft, etc.)</string>
+    <string name="preference_discord_rpc_app_id_title">Discord Application ID</string>
+    <string name="preference_discord_rpc_app_id_description">Enter your Discord Application ID from the Developer Portal</string>
 </resources>

@@ -14,6 +14,7 @@ import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 
 import git.artdeell.mojo.utils.lifecycle.ContextExecutor;
+import git.artdeell.mojo.DiscordRpcManager;
 import git.artdeell.mojo.prefs.LauncherPreferences;
 import git.artdeell.mojo.tasks.AsyncAssetManager;
 import git.artdeell.mojo.utils.FileUtils;
@@ -77,6 +78,10 @@ public class MojoApplication extends Application {
 				// Implicitly initializes early constants and storage constants.
 				// Required to run the main activity properly.
 				LauncherPreferences.loadPreferences(this);
+				
+				if (LauncherPreferences.PREF_DISCORD_RPC_ENABLED) {
+					DiscordRpcManager.getInstance(this);
+				}
 			} else {
 				// In other cases, only initialize enough for the basicmost basics to work
 				// and not explode.

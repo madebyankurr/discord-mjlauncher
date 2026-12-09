@@ -26,6 +26,7 @@ import androidx.fragment.app.FragmentManager;
 import com.kdt.mcgui.ProgressLayout;
 
 import git.artdeell.mojo.authenticator.accounts.Accounts;
+import git.artdeell.mojo.DiscordRpcManager;
 import git.artdeell.mojo.extra.ExtraConstants;
 import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.extra.ExtraListener;
@@ -202,6 +203,10 @@ public class LauncherActivity extends BaseActivity {
         mProgressLayout.observe(ProgressLayout.DOWNLOAD_VERSION_LIST);
         mProgressLayout.observe(ProgressLayout.INSTANCE_INSTALL);
         mProgressLayout.observe(ProgressLayout.DATA_MIGRATION);
+
+        if (LauncherPreferences.PREF_DISCORD_RPC_ENABLED) {
+            DiscordRpcManager.getInstance(this).onLauncherResumed();
+        }
     }
 
     @Override
@@ -209,6 +214,9 @@ public class LauncherActivity extends BaseActivity {
         super.onResume();
         ContextExecutor.setActivity(this);
         InstanceInstaller.postInstallCheck(this);
+        if (LauncherPreferences.PREF_DISCORD_RPC_ENABLED) {
+            DiscordRpcManager.getInstance(this).onLauncherResumed();
+        }
     }
 
     @Override

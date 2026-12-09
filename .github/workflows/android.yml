@@ -2,6 +2,9 @@ name: Android CI
 
 on:
   push:
+    branches:
+      - v3_openjdk
+      - feat/discord-rpc
   workflow_dispatch:
   pull_request:
     types: [labeled]
@@ -68,6 +71,13 @@ jobs:
         run: |
           gradle :app_mojo:assembleNoruntimeDebug
           mv app_mojo/build/outputs/apk/noruntime/debug/app_mojo-noruntime-debug.apk out/app-debug-noruntime.apk
+
+      - name: Build Discord RPC Debug .apk
+        if: github.ref_name == 'feat/discord-rpc'
+        run: |
+          gradle :app_mojo:assembleFullDebug
+          mv app_mojo/build/outputs/apk/full/debug/app_mojo-full-debug.apk out/app-debug-discord-rpc.apk
+
       - name: Build Nightly Release .apk
         if: github.repository_owner == 'MojoLauncher' && github.ref_name == 'v3_openjdk'
         run: |
@@ -89,6 +99,13 @@ jobs:
         with:
           name: app-debug-noruntime
           path: out/app-debug-noruntime.apk
+
+      - name: Upload Discord RPC Debug APK
+        if: github.ref_name == 'feat/discord-rpc'
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-discord-rpc
+          path: out/app-debug-discord-rpc.apk
 
       - name: Release Nightly APK
         if: github.repository_owner == 'MojoLauncher' && github.ref_name == 'v3_openjdk'

@@ -36,6 +36,19 @@ target_link_libraries(SDL3-shared PRIVATE mojoexec)
 
 project("MojoLauncher")
 
+# Discord RPC prebuilt library
+add_library(discord_partner_sdk SHARED IMPORTED)
+set_target_properties(discord_partner_sdk PROPERTIES
+    IMPORTED_LOCATION ${CMAKE_SOURCE_DIR}/../cpp/discord_social_sdk/lib/${ANDROID_ABI}/libdiscord_partner_sdk.so
+    INTERFACE_INCLUDE_DIRECTORIES ${CMAKE_SOURCE_DIR}/../cpp/discord_social_sdk/include
+)
+
+add_library(discord_rpc SHARED
+        ../cpp/discord_rpc_jni.cpp
+)
+target_include_directories(discord_rpc PRIVATE ../cpp/discord_social_sdk/include)
+target_link_libraries(discord_rpc PRIVATE discord_partner_sdk log)
+
 add_library(mojort SHARED
         jvm_hooks/emui_iterator_fix_hook.c
         jvm_hooks/java_exec_hooks.c

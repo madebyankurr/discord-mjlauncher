@@ -46,6 +46,7 @@ import com.kdt.LoggerView;
 
 import git.artdeell.mojo.BaseActivity;
 import git.artdeell.mojo.CallbackBridge;
+import git.artdeell.mojo.DiscordRpcManager;
 import git.artdeell.mojo.game.renderer.GameRenderer;
 import git.artdeell.mojo.utils.GpuUtils;
 import git.artdeell.mojo.utils.KeycodeUtils;
@@ -364,6 +365,9 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
     protected void onDestroy() {
         super.onDestroy();
         ContextExecutor.clearActivity();
+        if (LauncherPreferences.PREF_DISCORD_RPC_ENABLED) {
+            DiscordRpcManager.getInstance(this).onGameExited();
+        }
     }
 
     @Override
@@ -413,9 +417,19 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         Logger.appendToLog("--------- Starting game with Launcher Debug!");
         Tools.printLauncherInfo(versionId, instance.getLaunchArgs(), mGameRenderer.getCurrentRenderer(), this);
         JREUtils.redirectAndPrintJRELog();
+
+        if (LauncherPreferences.PREF_DISCORD_RPC_ENABLED) {
+            String instanceName = instance.name != null ? instance.name : "Unknown Instance";
+            DiscordRpcManager.getInstance(this).onGameLaunchStarted(versionId, instanceName);
+        }
+
         GameRunner.launchGame(this, account, instance, versionId, classpath, mGameRenderer);
         //Note that we actually stall in the above function, even if the game crashes. But let's be safe.
         Tools.runOnUiThread(()-> mServiceBinder.isActive = false);
+
+        if (LauncherPreferences.PREF_DISCORD_RPC_ENABLED) {
+            DiscordRpcManager.getInstance(this).onGameExited();
+        }
     }
 
     private void dialogSendCustomKey() {

@@ -120,7 +120,7 @@
 
         <provider
             android:name=".utils.scoped.FolderProvider"
-            android:authorities="@string/storageProviderAuthorities"
+            android:authorities="${applicationId}.scoped.gamefolder"
             android:exported="true"
             android:grantUriPermissions="true"
             android:permission="android.permission.MANAGE_DOCUMENTS">
@@ -146,5 +146,6 @@
         <package android:name="git.artdeell.mojo.debug"/>
         <package android:name="git.artdeell.mojo.pub"/>
         <package android:name="git.mojo.natives"/>
+        <package android:name="com.discord"/>
     </queries>
 </manifest>
