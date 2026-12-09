@@ -1,6 +1,8 @@
 #include <jni.h>
 #include <string>
 #include <memory>
+#include <cstdint>
+#include <utility>
 #include <discordpp.h>
 
 static std::unique_ptr<discordpp::Client> g_client;
@@ -17,11 +19,10 @@ Java_git_artdeell_mojo_DiscordRpcManager_nativeInit(JNIEnv* env, jclass clazz, j
 
     g_application_id = static_cast<uint64_t>(applicationId);
 
-    discordpp::ClientCreateOptions options;
-    discordpp::Discord_ClientCreateOptions_Init(&options);
-
     g_client = std::make_unique<discordpp::Client>();
-    discordpp::Discord_Client_InitWithOptions(g_client->instance(), &options);
+    if (g_application_id != 0) {
+        g_client->SetApplicationId(g_application_id);
+    }
 
     g_initialized = true;
     return JNI_TRUE;
@@ -74,30 +75,28 @@ Java_git_artdeell_mojo_DiscordRpcManager_nativeUpdatePresence(
         env->ReleaseStringUTFChars(state, stateStr);
     }
 
-    if (largeImage) {
+    if (largeImage || largeText || smallImage || smallText) {
         discordpp::ActivityAssets assets{};
-        const char* largeImageStr = env->GetStringUTFChars(largeImage, nullptr);
-        assets.SetLargeImage(largeImageStr);
-        env->ReleaseStringUTFChars(largeImage, largeImageStr);
-
+        if (largeImage) {
+            const char* largeImageStr = env->GetStringUTFChars(largeImage, nullptr);
+            assets.SetLargeImage(largeImageStr);
+            env->ReleaseStringUTFChars(largeImage, largeImageStr);
+        }
         if (largeText) {
             const char* largeTextStr = env->GetStringUTFChars(largeText, nullptr);
             assets.SetLargeText(largeTextStr);
             env->ReleaseStringUTFChars(largeText, largeTextStr);
         }
-
         if (smallImage) {
             const char* smallImageStr = env->GetStringUTFChars(smallImage, nullptr);
             assets.SetSmallImage(smallImageStr);
             env->ReleaseStringUTFChars(smallImage, smallImageStr);
         }
-
         if (smallText) {
             const char* smallTextStr = env->GetStringUTFChars(smallText, nullptr);
             assets.SetSmallText(smallTextStr);
             env->ReleaseStringUTFChars(smallText, smallTextStr);
         }
-
         activity.SetAssets(assets);
     }
 
